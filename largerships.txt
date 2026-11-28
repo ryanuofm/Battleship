@@ -1,0 +1,44 @@
+Changes made:
+
+New const variable for ship length:
+Const int SHIP_LENGTH = 3
+Allows for vertical and horizontal ships for human and computer
+
+New arrays for computer targeting:
+Int targetRows[SIZE * SIZE]; // stores row coords of possible targets
+Int targetCols[SIZE * SIZE]; // stores the column matching target
+Int targetCount = 0 // how many targets are currently stored
+
+It essentially lets the computer check the nearby squares when it hits a target rather than just go to
+another random location
+
+Int isValidPlacement got reworked to include direction parameter:
+Uses a char variable of either ‘h’ or ‘v’ to decide whether the ship will be vertical or horizontal
+A for loop was added to make sure placement is valid when making the ship 3 spaces long
+newRow and newCol variables are used to check is the ship will fit
+
+Void addShip function changed to make larger ship
+Included direction as well
+Uses for loop as well
+
+placeHumanShips function asks for a direction now
+
+placeComputerShip function chooses a random direction now
+
+Void addTarget function added
+Saves location for computer to attack
+Makes sure location is in bounds and not previously attacked
+
+Void computerAttack now adds nearby targets
+Once it gets a hit it saves the four squares around it to attack later
+
+Void chooseComputerAttack function added
+Chooses whether to attack randomly or use a target, essentially giving it hunting and targeting modes
+
+Void computerTurn function uses the targeting function (chooseComputerAttack function)
+
+Fixed the checkShipsSunk function because it previously had the two outputs swapped
+
+checkWinner function accounts for ship length
+
+displayWinner function corrected to require 9 total hits instead of 3 to win (because of ship length)
