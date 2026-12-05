@@ -1,0 +1,28 @@
+line 4 include <fstream> library for file streaming functionality and new function
+line 5 include <string> for string variables for new function
+line 6 include <iomanip> for setw later in program
+line 24/25 added a forward reference for new displayscoreTracker function and displayBoardPlayer function
+
+line 31 - 77 new displayscoreTracker function will grab total wins out of the scoreTracker.txt file and
+write the value into the playerScore and computerScore variables. Uses passed Bool variables to add 1
+to the winning person (computer or player) score. Displays to the user the current scores of the player
+and the computer. Re-opens the file to update the values of the updated scores into the scoreTracker.txt
+file to be used the next time the program runs.
+
+line 98 and 109 just included the setw function to adjust the display of the board when this is called
+to make it easier to look at as the user.
+
+line 173 included the displayBoardPlayer function here so when a user completes placing a single ship it
+will display the updated look of the player board.
+
+line 329 used setw operator to match the look of the updated board display
+
+line 337 and 341 included displayscoreTracker function with passing the correct bool operator depending
+on the results to update the playerScore or computerScore and display the updated score tracker.
+
+line 377 included displayscoreTracker function to let the player know of the current all time scores
+of the game that is updated every time the game is completed. Passes two false bool variables so it
+doesn't also update the score count for player or computer.
+
+Only other thing we might want to do is include some data validation for when the program
+grabs the users attack and when they place their ships!
