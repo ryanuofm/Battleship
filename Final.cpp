@@ -20,6 +20,15 @@ char attackBoard[SIZE][SIZE];
 int playerHits = 0;
 int computerHits = 0;
 
+
+struct shipPlacement {
+    char (*board)[SIZE];
+    int row;
+    int col;
+    char direction;
+};
+
+
 void computerAttack(int row, int col);
 void displayscoreTracker (bool playerWon, bool computerWon);
 void displayBoardPlayer();
@@ -118,34 +127,34 @@ void displayBothBoards()
     displayAttackBoard();
 }
 
-int isValidPlacement(char board[][SIZE], int row, int col, char direction)
+int isValidPlacement(shipPlacement placement)
 {
     for (int i = 0; i < SHIP_LENGTH; i++)
     {
-        int newRow = row;
-        int newCol = col;
+        int newRow = placement.row;
+        int newCol = placement.col;
 
-        if (direction == 'h')
+        if (placement.direction == 'h')
             newCol += i;
-        else if (direction == 'v')
+        else if (placement.direction == 'v')
             newRow += i;
 
         if (newRow < 0 or newRow >= SIZE ||
             newCol < 0 or newCol >= SIZE)
             return 0;
-        if (board[newRow][newCol] != '~')
+        if (placement.board[newRow][newCol] != '~')
             return 0;
     }
     return 1;
 }
 
-void addShip(char board[][SIZE], int row, int col, char direction)
+void addShip(shipPlacement placement)
 {
     for (int i = 0; i < SHIP_LENGTH; i++) {
-        if (direction == 'h')
-            board[row][col + i] = 'S';
-        else if (direction == 'v')
-            board[row + i][col] = 'S';
+        if (placement.direction == 'h')
+            placement.board[placement.row][placement.col + i] = 'S';
+        else if (placement.direction == 'v')
+            placement.board[placement.row + i][placement.col] = 'S';
     }
 }
 
@@ -164,8 +173,9 @@ void placeHumanShips()
         cin >> direction;
         row--;
         col--;
-        if (isValidPlacement(playerBoard, row, col, direction))
-            addShip(playerBoard, row, col, direction);
+        shipPlacement placement = {playerBoard, row, col, direction};
+        if (isValidPlacement(placement))
+            addShip(placement);
         else
         {
             cout << "Invalid location!" << endl;
@@ -195,8 +205,8 @@ void placeComputerShip()
         else {
             direction = 'v';
         }
-
-        while (!isValidPlacement(computerBoard, row, col, direction)) {
+        shipPlacement placement = {computerBoard, row, col, direction};
+        while (!isValidPlacement(placement)) {
             generateRandomPlacement(row, col);
             if (rand() % 2 == 0) {
                 direction = 'h';
@@ -204,8 +214,9 @@ void placeComputerShip()
             else {
                 direction = 'v';
             }
+            placement = {computerBoard, row, col, direction};
         }
-        addShip(computerBoard, row, col, direction);
+        addShip(placement);
     }
 }
 
