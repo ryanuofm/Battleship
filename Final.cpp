@@ -171,9 +171,23 @@ void placeHumanShips()
         cout << "\nPlace ship " << i + 1 << endl;
         cout << "Row (1-5): ";
         cin >> row;
+        while (cin.fail()) {
+            cout << "\nError! Enter a number 1-5!: ";
+            cin.clear();
+            cin.ignore(100, '\n');
+
+            cin >> row;
+        }
         cout << "Column (1-5): ";
         cin >> col;
-        cout << "Horizontal or vertical? (h/v): ";
+        while (cin.fail()) {
+            cout << "\nError! Enter a number 1-5!: ";
+            cin.clear();
+            cin.ignore(100, '\n');
+
+            cin >> col;
+        }
+        cout << "\nHorizontal or vertical? (h/v): ";
         cin >> direction;
         row--;
         col--;
@@ -182,7 +196,7 @@ void placeHumanShips()
             addShip(placement);
         else
         {
-            cout << "Error! Invalid location or direction!" << endl;
+            cout << "\nError! Invalid location or direction!" << endl;
             i--;
         }
         displayBoardPlayer();
