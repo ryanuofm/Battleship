@@ -28,7 +28,6 @@ struct shipPlacement {
     char direction;
 };
 
-
 void computerAttack(int row, int col);
 void displayscoreTracker (bool playerWon, bool computerWon);
 void displayBoardPlayer();
