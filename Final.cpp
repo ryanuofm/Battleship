@@ -129,6 +129,9 @@ void displayBothBoards()
 
 int isValidPlacement(shipPlacement placement)
 {
+    if (placement.direction != 'h' && placement.direction != 'v')
+        return 0;
+
     for (int i = 0; i < SHIP_LENGTH; i++)
     {
         int newRow = placement.row;
@@ -142,6 +145,7 @@ int isValidPlacement(shipPlacement placement)
         if (newRow < 0 or newRow >= SIZE ||
             newCol < 0 or newCol >= SIZE)
             return 0;
+
         if (placement.board[newRow][newCol] != '~')
             return 0;
     }
@@ -178,7 +182,7 @@ void placeHumanShips()
             addShip(placement);
         else
         {
-            cout << "Invalid location!" << endl;
+            cout << "Error! Invalid location or direction!" << endl;
             i--;
         }
         displayBoardPlayer();
